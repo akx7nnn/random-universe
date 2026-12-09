@@ -870,3 +870,65 @@ function initializeApp() {
 }
 
 initializeApp();
+/* ==========================================
+   WIKIPEDIA LIVE DISCOVERY API
+========================================== */
+
+const wikiButton = document.getElementById("wiki-btn");
+const wikiTitle = document.getElementById("wiki-title");
+const wikiDescription = document.getElementById("wiki-description");
+const wikiLink = document.getElementById("wiki-link");
+
+async function discoverOnline() {
+
+    wikiButton.disabled = true;
+    wikiButton.textContent = "⏳ Discovering...";
+    wikiTitle.textContent = "Searching the universe...";
+    wikiDescription.textContent = "Fetching a random Wikipedia article.";
+
+    wikiLink.classList.add("hidden");
+
+    try {
+
+        const response = await fetch(
+            "https://en.wikipedia.org/api/rest_v1/page/random/summary"
+        );
+
+        if (!response.ok) {
+            throw new Error("Wikipedia API request failed.");
+        }
+
+        const data = await response.json();
+
+        if (!data.title || !data.extract || !data.content_urls?.desktop?.page) {
+            throw new Error("Article information was incomplete.");
+        }
+
+        wikiTitle.textContent = data.title;
+        wikiDescription.textContent = data.extract;
+
+        wikiLink.href = data.content_urls.desktop.page;
+        wikiLink.classList.remove("hidden");
+
+        showToast("🌍 New online discovery found!");
+
+    } catch (error) {
+
+        console.error("Wikipedia API error:", error);
+
+        wikiTitle.textContent = "Discovery unavailable";
+
+        wikiDescription.textContent =
+            "We couldn't connect to Wikipedia. Check your internet connection and try again.";
+
+        showToast("Unable to retrieve online content.");
+
+    } finally {
+
+        wikiButton.disabled = false;
+        wikiButton.textContent = "🌐 Discover Online";
+
+    }
+}
+
+wikiButton.addEventListener("click", discoverOnline);
