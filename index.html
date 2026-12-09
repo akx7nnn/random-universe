@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover random facts, questions, ideas and challenges with Random Universe.">
+    <title>Random Universe — Explore the Unknown</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <a href="#" class="brand">
+                <span class="brand-icon">🌌</span>
+                <span>Random Universe</span>
+            </a>
+
+            <p class="nav-heading">DISCOVER</p>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-view="home">⌂ <span>Home</span></button>
+                <button class="nav-item" data-view="facts">🧠 <span>Facts</span></button>
+                <button class="nav-item" data-view="questions">❓ <span>Questions</span></button>
+                <button class="nav-item" data-view="ideas">💡 <span>Ideas</span></button>
+                <button class="nav-item" data-view="challenges">🎯 <span>Challenges</span></button>
+            </nav>
+
+            <p class="nav-heading">YOUR COLLECTION</p>
+
+            <nav class="navigation">
+                <button class="nav-item" data-view="favorites">♡ <span>Favourites</span></button>
+                <button class="nav-item" data-view="history">◷ <span>History</span></button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <span>✨</span>
+                    <p>Stay curious.<br>Explore something new.</p>
+                </div>
+                <p class="version">RANDOM UNIVERSE · v1.0</p>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <p class="top-label">YOUR PERSONAL DISCOVERY SPACE</p>
+                    <h2 id="page-title">Explore the unknown.</h2>
+                </div>
+
+                <div class="top-actions">
+                    <button id="theme-btn" class="icon-btn" title="Change theme">☀️</button>
+                </div>
+            </header>
+
+            <section id="home-view" class="view">
+
+                <section class="hero">
+                    <div class="hero-content">
+                        <span class="eyebrow">WELCOME TO YOUR UNIVERSE</span>
+                        <h1>Curiosity has<br>no <span>limits.</span></h1>
+                        <p>Discover fascinating facts, explore new ideas and challenge yourself. Your next discovery is just one click away.</p>
+                        <button id="hero-generate" class="primary-btn">✨ Surprise Me</button>
+                    </div>
+                    <div class="hero-decoration">🌌</div>
+                </section>
+
+                <section class="section">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Explore categories</h3>
+                            <p>Choose what you want to discover.</p>
+                        </div>
+                    </div>
+
+                    <div class="category-grid">
+                        <button class="category-card" data-category="facts">
+                            <span>🧠</span>
+                            <strong>Random Facts</strong>
+                            <small>Learn something interesting</small>
+                        </button>
+
+                        <button class="category-card" data-category="questions">
+                            <span>❓</span>
+                            <strong>Questions</strong>
+                            <small>Think beyond the ordinary</small>
+                        </button>
+
+                        <button class="category-card" data-category="ideas">
+                            <span>💡</span>
+                            <strong>Creative Ideas</strong>
+                            <small>Find your next inspiration</small>
+                        </button>
+
+                        <button class="category-card" data-category="challenges">
+                            <span>🎯</span>
+                            <strong>Challenges</strong>
+                            <small>Try something different</small>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="section discovery-section">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Your random discovery</h3>
+                            <p>Let the universe surprise you.</p>
+                        </div>
+                    </div>
+
+                    <div class="discovery-card">
+                        <div class="discovery-top">
+                            <span id="result-category" class="result-tag">✨ RANDOM DISCOVERY</span>
+                            <button id="favorite-btn" class="icon-btn favorite-btn" title="Add to favourites">♡</button>
+                        </div>
+
+                        <div class="discovery-content">
+                            <span id="result-emoji" class="result-emoji">🌠</span>
+                            <p id="result-text">Your next discovery is waiting. Click the button below to begin exploring!</p>
+                        </div>
+
+                        <div class="discovery-bottom">
+                            <span id="result-time">Ready when you are.</span>
+                            <div class="result-actions">
+                                <button id="copy-btn" class="secondary-btn">📋 Copy</button>
+                                <button id="share-btn" class="secondary-btn">↗ Share</button>
+                                <button id="generate-btn" class="primary-btn">✨ Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Quick search</h3>
+                            <p>Find something specific in our collection.</p>
+                        </div>
+                    </div>
+
+                    <div class="search-area">
+                        <span>⌕</span>
+                        <input id="search-input" type="search" placeholder="Search facts, questions, ideas and challenges...">
+                        <button id="search-btn">Search</button>
+                    </div>
+                    <div id="search-results" class="content-list"></div>
+                </section>
+
+            </section>
+
+            <section id="collection-view" class="view hidden">
+
+                <div class="collection-header">
+                    <div>
+                        <h3 id="collection-title">Your collection</h3>
+                        <p id="collection-description">Explore your saved discoveries.</p>
+                    </div>
+                    <button id="clear-btn" class="secondary-btn hidden">Clear all</button>
+                </div>
+
+                <div id="collection-list" class="content-list"></div>
+
+            </section>
+
+            <footer>
+                <p>Made with curiosity ❤️</p>
+                <p>Random Universe © 2026</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
